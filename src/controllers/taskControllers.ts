@@ -29,12 +29,12 @@ export const getTask = async (req: Request, res: Response) => {
 };
 
 export const createTask = async (req: Request, res: Response) => {
-  const result = createTaskSchema.safeParse(req.body);
+  /*const result = createTaskSchema.safeParse(req.body);
   if (!result.success) {
     return res.status(400).json({ error: result.error.flatten() });
-  }
+  }*/
   try {
-    const task = await taskService.createTask(result.data);
+    const task = await taskService.createTask(req.body);
     res.status(201).json(task);
   } catch (err) {
     logger.error(`Failed to create task: ${err}`);
@@ -43,13 +43,13 @@ export const createTask = async (req: Request, res: Response) => {
 };
 
 export const updateTask = async (req: Request, res: Response) => {
-  const result = updateTaskSchema.safeParse(req.body);
+  /* const result = updateTaskSchema.safeParse(req.body);
   if (!result.success) {
     return res.status(400).json({ error: result.error.flatten() });
-  }
+  }*/
   try {
     const id = Number(req.params.id);
-    const task = await taskService.updateTask(id, result.data);
+    const task = await taskService.updateTask(id, req.body);
     if (!task){
       return res.status(404).json({ error: "Task not Found"});
     }
