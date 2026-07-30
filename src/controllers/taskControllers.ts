@@ -1,7 +1,8 @@
-import { Request, Response } from 'express';
+import { Request, Response, NextFunction} from 'express';
 import * as taskService from '../services/taskService';
 import { createTaskSchema, updateTaskSchema } from '../validators/taskValidator';
 import logger from '../logger';
+import { AppError } from '../errors/AppError';
 
 export const getTasks = async (req: Request, res: Response) => {
   try {
@@ -14,17 +15,18 @@ export const getTasks = async (req: Request, res: Response) => {
   }
 };
 
-export const getTask = async (req: Request, res: Response) => {
+export const getTask = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = Number(req.params.id);
     const task = await taskService.getTaskById(id);
     if (!task) {
-      return res.status(404).json({ error: "Task not found" });
+      throw new AppError(" Task not found", 404);
     }
     res.status(200).json(task);
   } catch (err) {
-    logger.error(`Failed to fetch task: ${err}`);
-    res.status(500).json({ error: "Failed to fetch task" });
+    next(err);
+    /*logger.error(`Failed to fetch task: ${err}`);
+    res.status(500).json({ error: "Failed to fetch task" });*/
   }
 };
 
@@ -42,7 +44,7 @@ export const createTask = async (req: Request, res: Response) => {
   }
 };
 
-export const updateTask = async (req: Request, res: Response) => {
+export const updateTask = async (req: Request, res: Response, next: NextFunction) => {
   /* const result = updateTaskSchema.safeParse(req.body);
   if (!result.success) {
     return res.status(400).json({ error: result.error.flatten() });
@@ -51,25 +53,27 @@ export const updateTask = async (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const task = await taskService.updateTask(id, req.body);
     if (!task){
-      return res.status(404).json({ error: "Task not Found"});
+     throw new AppError("Task not found", 404);
     }
     res.status(200).json(task);
   } catch (err) {
-    logger.error(`Failed to update task: ${err}`);
-    res.status(500).json({ error: "Failed to update task" });
+   next(err);
+    /* logger.error(`Failed to update task: ${err}`);
+    res.status(500).json({ error: "Failed to update task" });*/
   }
 };
 
-export const deleteTask = async (req: Request, res: Response) => {
+export const deleteTask = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = Number(req.params.id);
     const task = await taskService.deleteTask(id);
    if (!task) {
-    return res.status(404).json({ error: "Task not found"});
+   throw new AppError("Task not found", 404);
    }
     res.status(200).json({ message: "Task deleted" });
   } catch (err) {
-    logger.error(`Failed to delete task: ${err}`);
-    res.status(500).json({ error: "Failed to delete task" });
+    next(err);
+    /*logger.error(`Failed to delete task: ${err}`);
+    res.status(500).json({ error: "Failed to delete task" });*/
   }
 };
