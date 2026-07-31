@@ -4,14 +4,15 @@ import { createTaskSchema, updateTaskSchema } from '../validators/taskValidator'
 import logger from '../logger';
 import { AppError } from '../errors/AppError';
 
-export const getTasks = async (req: Request, res: Response) => {
+export const getTasks = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const tasks = await taskService.getAllTasks();
     res.status(200).json(tasks);
   } catch (err) {
-    // to implement the logger instead of console.log(...)
+   next(err);
+    /* // to implement the logger instead of console.log(...)
     logger.error(`Failed to fetch tasks: ${err}`)
-    res.status(500).json({ error: "Failed to fetch tasks" });
+    res.status(500).json({ error: "Failed to fetch tasks" });*/
   }
 };
 
@@ -30,7 +31,7 @@ export const getTask = async (req: Request, res: Response, next: NextFunction) =
   }
 };
 
-export const createTask = async (req: Request, res: Response) => {
+export const createTask = async (req: Request, res: Response, next: NextFunction) => {
   /*const result = createTaskSchema.safeParse(req.body);
   if (!result.success) {
     return res.status(400).json({ error: result.error.flatten() });
@@ -39,8 +40,9 @@ export const createTask = async (req: Request, res: Response) => {
     const task = await taskService.createTask(req.body);
     res.status(201).json(task);
   } catch (err) {
-    logger.error(`Failed to create task: ${err}`);
-    res.status(500).json({ error: "Failed to create task" });
+    next(err);
+    /*logger.error(`Failed to create task: ${err}`);
+    res.status(500).json({ error: "Failed to create task" });*/
   }
 };
 
