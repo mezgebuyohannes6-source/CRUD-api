@@ -3,6 +3,7 @@ import * as taskService from '../services/taskService';
 import { createTaskSchema, updateTaskSchema } from '../validators/taskValidator';
 import logger from '../logger';
 import { AppError } from '../errors/AppError';
+import { parseId } from '../utils/parseId';
 
 export const getTasks = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -16,7 +17,7 @@ export const getTasks = async (req: Request, res: Response, next: NextFunction) 
 
 export const getTask = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const task = await taskService.getTaskById(id);
     if (!task) {
       throw new AppError(" Task not found", 404);
@@ -42,7 +43,7 @@ export const createTask = async (req: Request, res: Response, next: NextFunction
 export const updateTask = async (req: Request, res: Response, next: NextFunction) => {
 
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const task = await taskService.updateTask(id, req.body);
     if (!task){
      throw new AppError("Task not found", 404);
@@ -56,7 +57,7 @@ export const updateTask = async (req: Request, res: Response, next: NextFunction
 
 export const deleteTask = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const task = await taskService.deleteTask(id);
    if (!task) {
    throw new AppError("Task not found", 404);
