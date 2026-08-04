@@ -5,5 +5,6 @@ const tsJestTransformCfg = createDefaultPreset().transform;
 /** @type {import("jest").Config} **/
 module.exports = {
   testEnvironment: "node",
-  preset: 'ts-jest'
+  preset: 'ts-jest',
+  resetMocks: true,
 };
