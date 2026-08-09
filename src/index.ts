@@ -4,6 +4,8 @@ import taskRoutes from './routes/taskRoutes';
 import prisma from './db';
 import logger from './logger';
 import { requestLogger } from './middleware/requestLogger';
+import { errorHandler } from './middleware/errorHandler';
+
 
 
 const app = express();
@@ -11,6 +13,12 @@ app.use(express.json());
 app.use(requestLogger);
 
 app.use('/tasks', taskRoutes);
+
+app.use(errorHandler);
+
+export default app;
+
+if (require.main === module) {
 
 const PORT = process.env.PORT || 3000;
 const server = app.listen(PORT, () => logger.info(`Server running on port ${PORT}`));
@@ -32,4 +40,4 @@ const  shutdown = async (signal:string) => {
 };
 
 process.on('SIGINT', () => shutdown('SIGINT'));
-process.on ('SIGTERM', () => shutdown( 'SIGTERM'));
+process.on ('SIGTERM', () => shutdown( 'SIGTERM'));}
