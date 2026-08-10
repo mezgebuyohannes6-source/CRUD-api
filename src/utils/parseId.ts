@@ -5,7 +5,7 @@ export const parseId = (rawId: string | string[] | undefined): number => {
     throw new AppError("Invalid task id", 400);
   }
   const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
+  if (!Number.isSafeInteger(id) || id <= 0) {
     throw new AppError("Invalid task id", 400);
   }
   return id;
